@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>3. Sınıf Kesirler - Responsive</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 10px;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            font-size: clamp(22px, 5vw, 28px);
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        /* Bilgi Kutusu */
+        .info-box {
+            background-color: #f0f4ff;
+            border-radius: 15px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 2px solid #667eea;
+        }
+        
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 8px 0;
+            flex-wrap: wrap;
+        }
+        
+        .info-label {
+            font-size: clamp(14px, 4vw, 18px);
+            font-weight: bold;
+            color: #333;
+            min-width: 120px;
+        }
+        
+        .fraction-small {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #667eea;
+            color: white;
+            padding: 3px 12px;
+            border-radius: 8px;
+            font-size: clamp(18px, 5vw, 22px);
+            font-weight: bold;
+            min-width: 50px;
+        }
+        
+        .fraction-small span {
+            line-height: 1.2;
+        }
+        
+        .fraction-small .line {
+            width: 100%;
+            height: 2px;
+            background-color: white;
+            margin: 2px 0;
+        }
+        
+        /* Seçici Alanı */
+        .selector-panel {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 15px;
+        }
+        
+        .selector-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            flex: 1 1 auto;
+            min-width: 100px;
+        }
+        
+        .selector-item label {
+            font-size: clamp(12px, 3.5vw, 16px);
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .selector-item select, .selector-item input {
+            padding: 8px 10px;
+            font-size: clamp(14px, 4vw, 18px);
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            background-color: white;
+            font-weight: bold;
+            width: 100%;
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        .fraction-display {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: clamp(20px, 6vw, 26px);
+            font-weight: bold;
+            min-width: 60px;
+        }
+        
+        .fraction-display span {
+            line-height: 1.2;
+        }
+        
+        .fraction-display .line {
+            width: 100%;
+            height: 3px;
+            background-color: white;
+            margin: 3px 0;
+        }
+        
+        /* Şekil Seçici */
+        .shape-panel {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 15px 0;
+            padding: 12px;
+            background-color: #e6e6ff;
+            border-radius: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .shape-panel label {
+            font-size: clamp(14px, 4vw, 18px);
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .shape-panel select {
+            padding: 8px 15px;
+            font-size: clamp(14px, 4vw, 18px);
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            background-color: white;
+            font-weight: bold;
+            flex: 1;
+            min-width: 160px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-left: auto;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 8px 20px;
+            font-size: clamp(14px, 4vw, 18px);
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        
+        .btn-update {
+            background-color: #667eea;
+            color: white;
+        }
+        
+        .btn-update:hover {
+            background-color: #5a67d8;
+        }
+        
+        .btn-random {
+            background-color: #fbbf24;
+            color: #333;
+        }
+        
+        .btn-random:hover {
+            background-color: #f59e0b;
+        }
+        
+        .btn-show {
+            background-color: #48bb78;
+            color: white;
+            padding: 12px 30px;
+            font-size: clamp(16px, 5vw, 20px);
+            margin: 15px 0;
+            width: fit-content;
+        }
+        
+        .btn-show:hover {
+            background-color: #38a169;
+        }
+        
+        /* Görsel Alan */
+        .visual-container {
+            background-color: #f9f9f9;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 2px dashed #667eea;
+            max-width: 100%;
+        }
+        
+        .visual-title {
+            font-size: clamp(16px, 5vw, 22px);
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        /* DİKDÖRTGEN - responsive */
+        .dikdortgen {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: 1fr;
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+            aspect-ratio: 900 / 350;
+            border: 4px solid #333;
+            background-color: white;
+            margin: 0 auto 20px;
+        }
+        
+        .dikdortgen .hucre {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-right: 4px solid #333;
+            background-color: white;
+        }
+        
+        .dikdortgen .hucre:last-child {
+            border-right: none;
+        }
+        
+        .dikdortgen .hucre.renkli {
+            background-color: #667eea;
+        }
+        
+        .dikdortgen .hucre input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            text-align: center;
+            font-size: clamp(16px, 4vw, 32px);
+            font-weight: bold;
+            background-color: transparent;
+            outline: none;
+            padding: 5px;
+        }
+        
+        .dikdortgen .hucre.renkli input {
+            color: white;
+        }
+        
+        /* KARE - responsive */
+        .kare {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: 1fr;
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            border: 4px solid #333;
+            background-color: white;
+            margin: 0 auto 20px;
+        }
+        
+        .kare .hucre {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-right: 4px solid #333;
+            background-color: white;
+        }
+        
+        .kare .hucre:last-child {
+            border-right: none;
+        }
+        
+        .kare .hucre.renkli {
+            background-color: #667eea;
+        }
+        
+        .kare .hucre input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            text-align: center;
+            font-size: clamp(14px, 3.5vw, 32px);
+            font-weight: bold;
+            background-color: transparent;
+            outline: none;
+            padding: 5px;
+        }
+        
+        .kare .hucre.renkli input {
+            color: white;
+        }
+        
+        /* Sayı Doğrusu - telefona özel küçültülmüş */
+        .numberline-container {
+            width: 100%;
+            max-width: 100%;
+            margin: 10px auto;
+            padding: 10px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .numberline {
+            position: relative;
+            width: 100%;
+            height: 100px;
+            margin: 30px 0 20px 0;
+        }
+        
+        .line-base {
+            position: absolute;
+            top: 40px;
+            width: 100%;
+            height: 3px;
+            background-color: #333;
+        }
+        
+        .line-tick {
+            position: absolute;
+            top: 30px;
+            width: 2px;
+            height: 20px;
+            background-color: #333;
+        }
+        
+        .line-number {
+            position: absolute;
+            top: 55px;
+            font-size: clamp(10px, 3vw, 16px);
+            font-weight: bold;
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+        
+        .line-fraction {
+            position: absolute;
+            top: -20px;
+            font-size: clamp(9px, 2.5vw, 14px);
+            color: #667eea;
+            font-weight: bold;
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+        
+        .line-colored {
+            position: absolute;
+            top: 38px;
+            height: 6px;
+            background-color: #667eea;
+            border-radius: 3px;
+        }
+        
+        /* Sonuç Kutusu */
+        .result-box {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            border: 2px solid #667eea;
+            margin-top: 20px;
+            width: 100%;
+        }
+        
+        .result-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+        
+        .result-row span {
+            font-size: clamp(14px, 4vw, 18px);
+        }
+        
+        .result-fraction {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 8px;
+            font-size: clamp(20px, 6vw, 26px);
+            font-weight: bold;
+        }
+        
+        .result-fraction span {
+            line-height: 1.2;
+        }
+        
+        .result-fraction .line {
+            width: 100%;
+            height: 2px;
+            background-color: white;
+            margin: 3px 0;
+        }
+        
+        .big-number {
+            font-size: clamp(32px, 10vw, 48px);
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+        
+        .calculation-steps {
+            background-color: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: left;
+            font-size: clamp(14px, 4vw, 18px);
+            overflow-x: auto;
+        }
+        
+        .explanation {
+            text-align: center;
+            font-size: clamp(14px, 4vw, 18px);
+            color: #666;
+            font-style: italic;
+            padding: 12px;
+            background-color: #f0f4ff;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* Mobil için ekstra düzenlemeler */
+        @media (max-width: 600px) {
+            .container {
+                padding: 12px;
+            }
+            
+            .selector-panel {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+            
+            .selector-item {
+                width: 100%;
+            }
+            
+            .shape-panel {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+            
+            .button-group {
+                margin-left: 0;
+                justify-content: center;
+                width: 100%;
+            }
+            
+            .btn {
+                white-space: normal;
+                padding: 10px 15px;
+                flex: 1;
+                text-align: center;
+            }
+            
+            .btn-show {
+                width: 100%;
+            }
+            
+            .info-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            
+            .info-label {
+                min-width: auto;
+            }
+            
+            .dikdortgen, .kare {
+                border-width: 3px;
+            }
+            
+            .dikdortgen .hucre, .kare .hucre {
+                border-right-width: 3px;
+            }
+            
+            /* Sayı doğrusu mobilde daha kompakt */
+            .numberline {
+                height: 80px;
+                margin: 20px 0 15px 0;
+            }
+            
+            .line-base {
+                top: 30px;
+            }
+            
+            .line-tick {
+                top: 25px;
+                height: 15px;
+            }
+            
+            .line-number {
+                top: 45px;
+                font-size: 9px;
+            }
+            
+            .line-fraction {
+                top: -15px;
+                font-size: 8px;
+            }
+            
+            .line-colored {
+                top: 28px;
+                height: 4px;
+            }
+        }
+
+        /* Çok küçük ekranlar için (320px) */
+        @media (max-width: 400px) {
+            .line-number {
+                font-size: 8px;
+            }
+            
+            .line-fraction {
+                font-size: 7px;
+                top: -12px;
+            }
+            
+            .numberline {
+                height: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍕 Kesirleri Öğreniyorum 3/C KUYULUK</h1>
+        
+        <!-- Bilgi Kutusu -->
+        <div class="info-box">
+            <div class="info-row">
+                <span class="info-label">🔢 Bugünkü sayımız:</span>
+                <span class="fraction-small" style="background-color: #48bb78;" id="currentNumber">20</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">📊 Kesirimiz:</span>
+                <div class="fraction-small" id="currentFraction">
+                    <span>4</span>
+                    <div class="line"></div>
+                    <span>5</span>
+                </div>
+            </div>
+            <div class="info-row">
+                <span class="info-label">💡 İşlem:</span>
+                <span id="infoText">20 sayısının</span>
+                <div class="fraction-small" id="currentFraction2">
+                    <span>4</span>
+                    <div class="line"></div>
+                    <span>5</span>
+                </div>
+                <span>kadarını bulalım!</span>
+            </div>
+        </div>
+        
+        <!-- Seçiciler -->
+        <div class="selector-panel">
+            <div class="selector-item">
+                <label>Pay (Üst):</label>
+                <select id="pay">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4" selected>4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                </select>
+            </div>
+            
+            <div class="fraction-display">
+                <span id="displayPay">4</span>
+                <div class="line"></div>
+                <span id="displayPayda">5</span>
+            </div>
+            
+            <div class="selector-item">
+                <label>Payda (Alt):</label>
+                <select id="payda">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5" selected>5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                </select>
+            </div>
+            
+            <div class="selector-item">
+                <label>Sayı (1-1000):</label>
+                <input type="number" id="sayi" min="1" max="1000" value="20">
+            </div>
+        </div>
+        
+        <!-- Şekil Seçici ve Butonlar -->
+        <div class="shape-panel">
+            <label>Şekil Seç:</label>
+            <select id="sekliSec">
+                <option value="dikdortgen">▭ Dikdörtgen</option>
+                <option value="kare">🔲 Kare</option>
+                <option value="sayidogrusu">📏 Sayı Doğrusu</option>
+            </select>
+            
+            <div class="button-group">
+                <button class="btn btn-update" id="guncelleBtn">🔄 Güncelle</button>
+                <button class="btn btn-random" id="rastgeleBtn">⭐ Rastgele</button>
+            </div>
+        </div>
+        
+        <!-- Görsel Alan -->
+        <div class="visual-container">
+            <div class="visual-title" id="baslik">▭ Dikdörtgenimiz 5 eş parçaya bölündü</div>
+            
+            <div id="gorselAlani"></div>
+            
+            <button class="btn btn-show" id="sonucGosterBtn">✨ Sonucu Göster</button>
+            
+            <div class="result-box">
+                <div class="result-row">
+                    <span>🎯 <span id="sonucSayi">20</span> sayısının</span>
+                    <div class="result-fraction" id="sonucKesir">
+                        <span id="sonucPay">4</span>
+                        <div class="line"></div>
+                        <span id="sonucPayda">5</span>
+                    </div>
+                    <span>kadarını bulduk:</span>
+                </div>
+                
+                <div class="big-number" id="sonucDegeri">?</div>
+                
+                <div id="islemBasamaklari" class="hidden">
+                    <div class="calculation-steps">
+                        <p>📝 <span id="islemSayi">20</span> ÷ <span id="islemPayda">5</span> = <span id="birParca">4</span> (1 parça)</p>
+                        <p>✖️ <span id="birParca2">4</span> × <span id="islemPay">4</span> = <span id="sonucDegeri2">16</span> (<span id="islemPay2">4</span> parça)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Açıklama -->
+        <div class="explanation">
+            <p>🎯 Mavi renkli kısım <span id="aciklamaPay">4</span> parçayı gösterir</p>
+            <p>✨ Her parçada <span id="aciklamaBirim">4</span> birim vardır (20 ÷ 5 = 4)</p>
+            <p>🔢 Sonuç: 4 × 4 = <span id="aciklamaSonuc">16</span></p>
+        </div>
+    </div>
+
+    <script>
+        // Değişkenler
+        let pay = 4;
+        let payda = 5;
+        let sayi = 20;
+        let sekil = 'dikdortgen';
+        
+        // Elementler
+        const paySelect = document.getElementById('pay');
+        const paydaSelect = document.getElementById('payda');
+        const sayiInput = document.getElementById('sayi');
+        const sekilSelect = document.getElementById('sekliSec');
+        const guncelleBtn = document.getElementById('guncelleBtn');
+        const rastgeleBtn = document.getElementById('rastgeleBtn');
+        const sonucGosterBtn = document.getElementById('sonucGosterBtn');
+        const gorselAlani = document.getElementById('gorselAlani');
+        const baslik = document.getElementById('baslik');
+        
+        // Bilgi kutusu
+        const currentNumber = document.getElementById('currentNumber');
+        const currentFraction = document.getElementById('currentFraction');
+        const currentFraction2 = document.getElementById('currentFraction2');
+        const infoText = document.getElementById('infoText');
+        
+        // Display
+        const displayPay = document.getElementById('displayPay');
+        const displayPayda = document.getElementById('displayPayda');
+        
+        // Sonuç kutusu
+        const sonucSayi = document.getElementById('sonucSayi');
+        const sonucPay = document.getElementById('sonucPay');
+        const sonucPayda = document.getElementById('sonucPayda');
+        const sonucDegeri = document.getElementById('sonucDegeri');
+        const islemBasamaklari = document.getElementById('islemBasamaklari');
+        const islemSayi = document.getElementById('islemSayi');
+        const islemPayda = document.getElementById('islemPayda');
+        const birParca = document.getElementById('birParca');
+        const birParca2 = document.getElementById('birParca2');
+        const islemPay = document.getElementById('islemPay');
+        const islemPay2 = document.getElementById('islemPay2');
+        const sonucDegeri2 = document.getElementById('sonucDegeri2');
+        
+        // Açıklama
+        const aciklamaPay = document.getElementById('aciklamaPay');
+        const aciklamaBirim = document.getElementById('aciklamaBirim');
+        const aciklamaSonuc = document.getElementById('aciklamaSonuc');
+        
+        // Olay dinleyiciler
+        guncelleBtn.addEventListener('click', guncelle);
+        rastgeleBtn.addEventListener('click', rastgele);
+        sonucGosterBtn.addEventListener('click', sonucGoster);
+        sekilSelect.addEventListener('change', sekilDegistir);
+        paySelect.addEventListener('change', guncelle);
+        paydaSelect.addEventListener('change', guncelle);
+        sayiInput.addEventListener('change', guncelle);
+        
+        // İlk yükleme
+        guncelle();
+        
+        function guncelle() {
+            // Değerleri al
+            pay = parseInt(paySelect.value);
+            payda = parseInt(paydaSelect.value);
+            sayi = parseInt(sayiInput.value);
+            
+            // Kontroller
+            if (pay > payda) {
+                alert('Pay, paydadan büyük olamaz!');
+                paySelect.value = payda;
+                pay = payda;
+            }
+            
+            if (sayi < 1 || sayi > 1000) {
+                alert('Sayı 1-1000 arasında olmalı!');
+                sayiInput.value = 20;
+                sayi = 20;
+            }
+            
+            // Bilgi kutusunu güncelle
+            currentNumber.textContent = sayi;
+            currentFraction.querySelector('span:first-child').textContent = pay;
+            currentFraction.querySelector('span:last-child').textContent = payda;
+            currentFraction2.querySelector('span:first-child').textContent = pay;
+            currentFraction2.querySelector('span:last-child').textContent = payda;
+            infoText.textContent = sayi + ' sayısının';
+            
+            // Display güncelle
+            displayPay.textContent = pay;
+            displayPayda.textContent = payda;
+            
+            // Sonuç kutusunu güncelle
+            sonucSayi.textContent = sayi;
+            sonucPay.textContent = pay;
+            sonucPayda.textContent = payda;
+            
+            // İşlem basamakları
+            const birim = Math.floor(sayi / payda);
+            islemSayi.textContent = sayi;
+            islemPayda.textContent = payda;
+            birParca.textContent = birim;
+            birParca2.textContent = birim;
+            islemPay.textContent = pay;
+            islemPay2.textContent = pay;
+            sonucDegeri2.textContent = birim * pay;
+            
+            // Açıklama
+            aciklamaPay.textContent = pay;
+            aciklamaBirim.textContent = birim;
+            aciklamaSonuc.textContent = birim * pay;
+            
+            // Şekli güncelle
+            sekil = sekilSelect.value;
+            sekilCiz();
+            
+            // Sonuçları temizle
+            sonucDegeri.textContent = '?';
+            islemBasamaklari.classList.add('hidden');
+            
+            // Inputları temizle
+            const inputs = document.querySelectorAll('.hucre input');
+            inputs.forEach(input => input.value = '');
+        }
+        
+        function rastgele() {
+            // Pay 1-10 arası
+            const yeniPay = Math.floor(Math.random() * 10) + 1;
+            // Payda pay'dan büyük veya eşit 1-10 arası
+            const yeniPayda = Math.floor(Math.random() * (10 - yeniPay + 1)) + yeniPay;
+            // Sayı paydanın katı 1-100 arası
+            const maxKat = Math.floor(100 / yeniPayda);
+            const kat = Math.floor(Math.random() * maxKat) + 1;
+            const yeniSayi = kat * yeniPayda;
+            
+            paySelect.value = yeniPay;
+            paydaSelect.value = yeniPayda;
+            sayiInput.value = yeniSayi;
+            
+            guncelle();
+        }
+        
+        function sekilDegistir() {
+            sekil = sekilSelect.value;
+            sekilCiz();
+            
+            // Inputları temizle
+            const inputs = document.querySelectorAll('.hucre input');
+            inputs.forEach(input => input.value = '');
+            
+            // Sonuçları temizle
+            sonucDegeri.textContent = '?';
+            islemBasamaklari.classList.add('hidden');
+        }
+        
+        function sekilCiz() {
+            const birim = Math.floor(sayi / payda);
+            
+            if (sekil === 'dikdortgen') {
+                baslik.innerHTML = `▭ Dikdörtgenimiz ${payda} eş parçaya bölündü`;
+                
+                let html = `<div class="dikdortgen" style="grid-template-columns: repeat(${payda}, 1fr);">`;
+                
+                for (let i = 0; i < payda; i++) {
+                    const renkli = i < pay ? 'renkli' : '';
+                    html += `<div class="hucre ${renkli}"><input type="text" inputmode="numeric" placeholder="?"></div>`;
+                }
+                
+                html += '</div>';
+                gorselAlani.innerHTML = html;
+            }
+            else if (sekil === 'kare') {
+                baslik.innerHTML = `🔲 Karemiz ${payda} eş parçaya bölündü`;
+                
+                // Kare - dikdörtgenle aynı mantık, tek satır
+                let html = `<div class="kare" style="grid-template-columns: repeat(${payda}, 1fr);">`;
+                
+                for (let i = 0; i < payda; i++) {
+                    const renkli = i < pay ? 'renkli' : '';
+                    html += `<div class="hucre ${renkli}"><input type="text" inputmode="numeric" placeholder="?"></div>`;
+                }
+                
+                html += '</div>';
+                gorselAlani.innerHTML = html;
+            }
+            else if (sekil === 'sayidogrusu') {
+                baslik.innerHTML = `📏 Sayı Doğrusu ve ▭ Dikdörtgen Gösterimi`;
+                
+                let html = '<div class="numberline-container">';
+                html += '<div style="text-align:center; font-size:clamp(14px,4vw,18px); font-weight:bold; margin-bottom:10px;">📏 Sayı Doğrusu (0-1)</div>';
+                html += '<div class="numberline">';
+                html += '<div class="line-base"></div>';
+                
+                // Noktalar
+                for (let i = 0; i <= payda; i++) {
+                    const pos = (i / payda) * 100;
+                    html += `<div class="line-tick" style="left: ${pos}%;"></div>`;
+                    
+                    if (i === 0) html += `<div class="line-number" style="left: 0%;">0</div>`;
+                    else if (i === payda) html += `<div class="line-number" style="left: 100%;">1</div>`;
+                    else html += `<div class="line-number" style="left: ${pos}%;">${i}/${payda}</div>`;
+                    
+                    if (i < payda) {
+                        const fracPos = (i / payda) * 100 + (50 / payda);
+                        html += `<div class="line-fraction" style="left: ${fracPos}%;">${i+1}/${payda}</div>`;
+                    }
+                }
+                
+                // Renkli kısım
+                const coloredWidth = (pay / payda) * 100;
+                html += `<div class="line-colored" style="left: 0%; width: ${coloredWidth}%;"></div>`;
+                
+                html += '</div></div>';
+                
+                // Dikdörtgen
+                html += '<div style="margin-top:20px;">';
+                html += '<div style="text-align:center; font-size:clamp(14px,4vw,18px); font-weight:bold; margin-bottom:10px;">▭ Dikdörtgen</div>';
+                html += `<div class="dikdortgen" style="grid-template-columns: repeat(${payda}, 1fr);">`;
+                
+                for (let i = 0; i < payda; i++) {
+                    const renkli = i < pay ? 'renkli' : '';
+                    html += `<div class="hucre ${renkli}"><input type="text" inputmode="numeric" placeholder="?"></div>`;
+                }
+                
+                html += '</div></div>';
+                
+                gorselAlani.innerHTML = html;
+            }
+        }
+        
+        function sonucGoster() {
+            const birim = Math.floor(sayi / payda);
+            
+            // Tüm inputlara değer yaz
+            const inputs = document.querySelectorAll('.hucre input');
+            inputs.forEach(input => {
+                input.value = birim;
+            });
+            
+            // Sonucu göster
+            sonucDegeri.textContent = birim * pay;
+            islemBasamaklari.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
